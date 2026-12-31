@@ -16,6 +16,7 @@ export const metadata: Metadata = {
   openGraph: { type: "website", locale: "fr_MA", alternateLocale: ["ar_MA"], url: SITE_URL, siteName: BRAND.name, title: `${BRAND.name} — Location étudiant au Maroc`, description: BRAND.tagline, images: [{ url: "/images/home-1.webp", alt: "Logement étudiant au Maroc — TALIB HOME" }] },
   twitter: { card: "summary_large_image", title: `${BRAND.name} — Location étudiant au Maroc`, description: BRAND.tagline, images: ["/images/home-1.webp"] },
   category: "Logement étudiant",
+  verification: { google: "fjKMXeGzDvz95MPyG4b_7t3dIPZv3AhfxyPp6PxBMz8" },
   icons: { icon: "/images/logo.svg" },
 };
 export default function RootLayout({ children }: { children: React.ReactNode }) {
