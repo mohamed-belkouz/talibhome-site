@@ -16,7 +16,7 @@ export default function Publier() {
       price_mad: Number(f.price), surface: Number(f.surface), rooms: Number(f.rooms),
       bedrooms: Number(f.bedrooms), bathrooms: Number(f.bathrooms), furnished: f.furnished,
       university: f.university, wifi: f.wifi, colocation: f.colocation, distance_km: Number(f.distance || 0), deposit_mad: Number(f.deposit || 0), duration: f.duration, description: f.description, features: f.features.split(",").map((s) => s.trim()).filter(Boolean),
-      images: ["/images/listing-1.svg"], contact_phone: f.phone || null,
+      images: ["/images/home-1.webp"], contact_phone: f.phone || null,
       status: "pending", featured: false, owner_id: user?.id ?? null,
     };
     const sb = getSupabase();
