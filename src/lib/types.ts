@@ -22,6 +22,8 @@ export interface Listing {
   features: string[];
   images: string[];
   contact_phone: string | null;
+  latitude?: number | null;
+  longitude?: number | null;
   status: "published" | "pending";
   featured: boolean;
   created_at: string;
