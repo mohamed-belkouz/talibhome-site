@@ -59,3 +59,6 @@ export const TYPES = [
 ];
 export const typeLabel = (t: string) => TYPES.find((x) => x.value === t)?.label ?? t;
 export const fmtMAD = (n: number) => n.toLocaleString("fr-FR").replace(/ /g, " ") + " MAD";
+
+export const citySlug = (c: string) => c.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+export const cityFromSlug = (slug: string) => CITIES.find((c) => citySlug(c) === slug) ?? null;
