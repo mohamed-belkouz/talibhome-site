@@ -5,7 +5,7 @@ export default function Footer() {
     <footer style={{ background: "#08291f", color: "#e9e2d0", marginTop: 70 }}>
       <div className="wrap" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(220px,1fr))", gap: 34, padding: "48px 18px" }}>
         <div>
-          <div className="serif" style={{ fontSize: 28, letterSpacing: 3, color: "#fff" }}>{BRAND.name} <span style={{ color: "#c9a45c" }}>{BRAND.nameAr}</span></div>
+          <div className="serif" style={{ fontSize: 28, letterSpacing: 3, color: "#fff" }}>{BRAND.name}</div>
           <p style={{ opacity: .85, lineHeight: 1.7 }}>{BRAND.tagline}.<br />{BRAND.taglineAr}</p>
         </div>
         <div>
