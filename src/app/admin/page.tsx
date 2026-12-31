@@ -5,7 +5,7 @@ import { getSupabase, supabaseConfigured } from "@/lib/supabase";
 import { useAuth } from "@/components/AuthContext";
 import { CITIES, TYPES, fmtMAD } from "@/lib/config";
 import type { Listing } from "@/lib/types";
-const empty = { title: "", city: "Casablanca", district: "", type: "appartement", price_mad: 3000, surface: 80, rooms: 3, bedrooms: 2, bathrooms: 1, furnished: false, wifi: true, colocation: false, university: "", distance_km: 1, deposit_mad: 0, duration: "Année universitaire", description: "", features: "", contact_phone: "", featured: false, status: "published" };
+const empty = { title: "", city: "Casablanca", district: "", type: "appartement", price_mad: 3000, surface: 80, rooms: 3, bedrooms: 2, bathrooms: 1, furnished: false, wifi: true, colocation: false, university: "", distance_km: 1, deposit_mad: 0, duration: "Année universitaire", description: "", features: "", contact_phone: "", latitude: "", longitude: "", featured: false, status: "published" };
 export default function Admin() {
   const { user, role, loading } = useAuth();
   const [list, setList] = useState<Listing[]>([]);
@@ -13,28 +13,34 @@ export default function Admin() {
   const [editId, setEditId] = useState<string | null>(null);
   const [imageUrl, setImageUrl] = useState("");
   const [msg, setMsg] = useState("");
-  const sb = getSupabase();
-  const load = useCallback(async () => {
-    if (!sb) return;
-    const { data } = await sb.from("listings").select("*").order("created_at", { ascending: false });
-    setList((data as Listing[]) || []);
+  const sb = getSupabase(); // Supabase : auth + upload photo uniquement. Annonces : Neon via API.
+  const authHeaders = useCallback(async (): Promise<Record<string, string>> => {
+    const { data } = (await sb?.auth.getSession()) ?? { data: { session: null } };
+    const token = data.session?.access_token;
+    return token ? { Authorization: `Bearer ${token}`, "Content-Type": "application/json" } : { "Content-Type": "application/json" };
   }, [sb]);
+  const load = useCallback(async () => {
+    const r = await fetch("/api/admin/listings", { headers: await authHeaders(), cache: "no-store" });
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok) { setMsg("❌ " + (j.error || "Chargement impossible.")); return; }
+    setList((j.listings as Listing[]) || []);
+  }, [authHeaders]);
   useEffect(() => { if (role === "admin") load(); }, [role, load]);
   if (loading) return <div className="wrap" style={{ padding: 44 }}>Chargement…</div>;
-  if (!supabaseConfigured) return <div className="wrap" style={{ padding: 44 }}><h1 className="serif">Admin</h1><p>Connectez Supabase (voir README) pour gérer les annonces.</p></div>;
+  if (!supabaseConfigured) return <div className="wrap" style={{ padding: 44 }}><h1 className="serif">Admin</h1><p>Connectez Supabase Auth + Neon DATABASE_URL (voir README) pour gérer les annonces.</p></div>;
   if (!user || role !== "admin") return <div className="wrap" style={{ padding: 44 }}><h1 className="serif">Admin</h1><p>⛔ Accès réservé à l'administrateur. <Link href="/compte">Se connecter</Link></p></div>;
   const set = (k: string, v: any) => setF({ ...f, [k]: v });
   const save = async (e: React.FormEvent) => {
-    e.preventDefault(); if (!sb) return;
+    e.preventDefault();
     const row = { ...f, price_mad: Number(f.price_mad), distance_km: Number(f.distance_km), deposit_mad: Number(f.deposit_mad), surface: Number(f.surface), rooms: Number(f.rooms), bedrooms: Number(f.bedrooms), bathrooms: Number(f.bathrooms),
       features: String(f.features).split(",").map((s: string) => s.trim()).filter(Boolean),
-      contact_phone: f.contact_phone || null, images: imageUrl ? [imageUrl] : ["/images/home-1.webp"] };
-    if (editId) { const { error } = await sb.from("listings").update(row).eq("id", editId); setMsg(error ? "❌ " + error.message : "✅ Annonce modifiée."); }
-    else {
-      const slug = f.title.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") + "-" + Date.now().toString(36);
-      const { error } = await sb.from("listings").insert({ ...row, slug, owner_id: user.id });
-      setMsg(error ? "❌ " + error.message : "✅ Annonce ajoutée.");
-    }
+      contact_phone: f.contact_phone || null, latitude: f.latitude === "" || f.latitude == null ? null : Number(f.latitude), longitude: f.longitude === "" || f.longitude == null ? null : Number(f.longitude), images: imageUrl ? [imageUrl] : ["/images/home-1.webp"] };
+    const headers = await authHeaders();
+    const r = editId
+      ? await fetch(`/api/admin/listings/${editId}`, { method: "PATCH", headers, body: JSON.stringify(row) })
+      : await fetch("/api/admin/listings", { method: "POST", headers, body: JSON.stringify({ ...row, owner_id: user.id }) });
+    const j = await r.json().catch(() => ({}));
+    setMsg(r.ok ? (editId ? "✅ Annonce modifiée." : "✅ Annonce ajoutée.") : "❌ " + (j.error || "Erreur serveur."));
     setF(empty); setEditId(null); setImageUrl(""); load();
   };
   const upload = async (file: File) => {
@@ -45,8 +51,17 @@ export default function Admin() {
     setImageUrl(sb.storage.from("listing-images").getPublicUrl(path).data.publicUrl);
     setMsg("✅ Image téléversée.");
   };
-  const act = async (id: string, patch: object) => { await sb?.from("listings").update(patch).eq("id", id); load(); };
-  const del = async (id: string) => { if (confirm("Supprimer cette annonce ?")) { await sb?.from("listings").delete().eq("id", id); load(); } };
+  const act = async (id: string, patch: object) => {
+    const r = await fetch(`/api/admin/listings/${id}`, { method: "PATCH", headers: await authHeaders(), body: JSON.stringify(patch) });
+    if (!r.ok) { const j = await r.json().catch(() => ({})); setMsg("❌ " + (j.error || "Erreur serveur.")); }
+    load();
+  };
+  const del = async (id: string) => {
+    if (!confirm("Supprimer cette annonce ?")) return;
+    const r = await fetch(`/api/admin/listings/${id}`, { method: "DELETE", headers: await authHeaders() });
+    if (!r.ok) { const j = await r.json().catch(() => ({})); setMsg("❌ " + (j.error || "Erreur serveur.")); }
+    load();
+  };
   return (
     <div className="wrap" style={{ padding: "40px 18px" }}>
       <h1 className="serif" style={{ fontSize: 36, color: "#0b3d2e" }}>Admin — Annonces ({list.length})</h1>
@@ -61,6 +76,8 @@ export default function Admin() {
         <div><label className="lbl">Pièces</label><input className="input" type="number" value={f.rooms} onChange={(e) => set("rooms", e.target.value)} /></div>
         <div><label className="lbl">Chambres</label><input className="input" type="number" value={f.bedrooms} onChange={(e) => set("bedrooms", e.target.value)} /></div>
         <div><label className="lbl">SDB</label><input className="input" type="number" value={f.bathrooms} onChange={(e) => set("bathrooms", e.target.value)} /></div>
+        <div><label className="lbl">Latitude GPS</label><input className="input" type="number" step="any" value={f.latitude ?? ""} onChange={(e) => set("latitude", e.target.value)} /></div>
+        <div><label className="lbl">Longitude GPS</label><input className="input" type="number" step="any" value={f.longitude ?? ""} onChange={(e) => set("longitude", e.target.value)} /></div>
         <div><label className="lbl">WhatsApp</label><input className="input" value={f.contact_phone} onChange={(e) => set("contact_phone", e.target.value)} /></div>
         <div><label className="lbl">Statut</label><select className="input" value={f.status} onChange={(e) => set("status", e.target.value)}><option value="published">Publiée</option><option value="pending">En attente</option></select></div>
         <label style={{ display: "flex", gap: 8, alignItems: "center", fontWeight: 600 }}><input type="checkbox" checked={f.furnished} onChange={(e) => set("furnished", e.target.checked)} /> Meublé</label>
@@ -91,7 +108,7 @@ export default function Admin() {
             </div>
           </div>
         ))}
-        {list.length === 0 && <p>Aucune annonce en base — lancez seed.sql ou ajoutez-en une ci-dessus.</p>}
+        {list.length === 0 && <p>Aucune annonce en base Neon — lancez neon/seed.sql ou ajoutez-en une ci-dessus.</p>}
       </div>
     </div>
   );
