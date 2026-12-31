@@ -26,6 +26,8 @@ create table if not exists public.listings (
   features text[] not null default '{}',
   images text[] not null default '{}',
   contact_phone text,
+  latitude double precision,
+  longitude double precision,
   owner_id uuid references auth.users(id) on delete set null,
   status text not null default 'pending' check (status in ('published','pending')),
   featured boolean not null default false,
@@ -84,3 +86,6 @@ create policy listing_images_delete on storage.objects for delete using (bucket_
 
 -- Après ta première connexion Google sur le site, deviens admin :
 -- update public.profiles set role='admin' where email='TON-EMAIL@gmail.com';
+
+alter table public.listings add column if not exists latitude double precision;
+alter table public.listings add column if not exists longitude double precision;
