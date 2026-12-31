@@ -12,7 +12,6 @@ export default async function Home() {
     <>
       <section className="hero">
         <div className="wrap" style={{ padding: "74px 18px 64px", position: "relative", zIndex: 1 }}>
-          <p style={{ color: "#c9a45c", fontWeight: 700, letterSpacing: 2, margin: 0 }}>سكن الطلبة · LOGEMENT ÉTUDIANT AU MAROC</p>
           <h1 className="serif" style={{ fontSize: "clamp(38px,6vw,64px)", lineHeight: 1.12, margin: "14px 0" }}>Trouvez ton logement<br />étudiant au Maroc.</h1>
           <p style={{ fontSize: 18, opacity: .9, maxWidth: 620, lineHeight: 1.65 }}>Chambres, studios et colocations près des universités : Fès (USMBA/FST), Casablanca, Rabat, Marrakech, Agadir, Tanger, Meknès, Oujda. Budget étudiant, wifi, contact WhatsApp direct.</p>
           <div style={{ marginTop: 30 }}><SearchBar /></div>
@@ -25,7 +24,7 @@ export default async function Home() {
       </section>
       <section className="wrap" style={{ padding: "54px 18px 10px" }}>
         <h2 className="serif" style={{ fontSize: 34, color: "#0b3d2e", margin: "0 0 6px" }}>★ Annonces à la une</h2>
-        <p style={{ color: "#6b7280", marginTop: 0 }}>Sélection {BRAND.name} — {BRAND.nameAr} كيختار ليك الأفضل</p>
+        <p style={{ color: "#6b7280", marginTop: 0 }}>Sélection {BRAND.name} — les meilleurs logements étudiants</p>
         <div className="grid-cards">{featured.map((l) => <PropertyCard key={l.id} l={l} />)}</div>
       </section>
       <section className="wrap" style={{ padding: "44px 18px 10px" }}>

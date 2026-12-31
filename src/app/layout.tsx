@@ -12,7 +12,7 @@ export const metadata: Metadata = {
   keywords: ["logement étudiant maroc", "سكن الطلبة", "chambre étudiant fes", "colocation rabat", "studio étudiant casablanca", "talibhome"],
   alternates: { canonical: "/" },
   robots: { index: true, follow: true },
-  openGraph: { type: "website", locale: "fr_MA", siteName: BRAND.name, title: `${BRAND.name} — Logement étudiant au Maroc`, description: BRAND.tagline, images: [{ url: "/images/listing-1.svg" }] },
+  openGraph: { type: "website", locale: "fr_MA", siteName: BRAND.name, title: `${BRAND.name} — Logement étudiant au Maroc`, description: BRAND.tagline, images: [{ url: "/images/home-1.webp" }] },
   icons: { icon: "/images/logo.svg" },
 };
 export default function RootLayout({ children }: { children: React.ReactNode }) {
