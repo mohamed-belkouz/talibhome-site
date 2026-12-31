@@ -1,6 +1,6 @@
 "use client";
 import { useState } from "react";
-import { CITIES, TYPES } from "@/lib/config";
+import { CITIES, TYPES, UNIVERSITIES } from "@/lib/config";
 import { getSupabase, supabaseConfigured } from "@/lib/supabase";
 import { useAuth } from "@/components/AuthContext";
 const slugify = (s: string) => s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") + "-" + Date.now().toString(36);
@@ -58,7 +58,7 @@ export default function Publier() {
         <label style={{ display: "flex", alignItems: "center", gap: 8, fontWeight: 600 }}><input type="checkbox" checked={f.furnished} onChange={(e) => set("furnished", e.target.checked)} /> Meublé</label>
         <label style={{ display: "flex", alignItems: "center", gap: 8, fontWeight: 600 }}><input type="checkbox" checked={f.wifi} onChange={(e) => set("wifi", e.target.checked)} /> 📶 Wifi</label>
         <label style={{ display: "flex", alignItems: "center", gap: 8, fontWeight: 600 }}><input type="checkbox" checked={f.colocation} onChange={(e) => set("colocation", e.target.checked)} /> 👥 Colocation acceptée</label>
-        <div><label className="lbl">Université proche</label><input className="input" value={f.university} onChange={(e) => set("university", e.target.value)} placeholder="ex : USMBA — FST Fès" /></div>
+        <div><label className="lbl">Université proche</label><input className="input" list="universities" value={f.university} onChange={(e) => set("university", e.target.value)} placeholder={UNIVERSITIES[f.city] || "ex : USMBA — FST Fès"} /><datalist id="universities">{Object.values(UNIVERSITIES).map((u) => <option key={u} value={u} />)}</datalist></div>
         <div><label className="lbl">Distance université (km)</label><input className="input" type="number" step="0.1" value={f.distance} onChange={(e) => set("distance", e.target.value)} /></div>
         <div><label className="lbl">Caution (MAD)</label><input className="input" type="number" value={f.deposit} onChange={(e) => set("deposit", e.target.value)} /></div>
         <div><label className="lbl">Durée</label><select className="input" value={f.duration} onChange={(e) => set("duration", e.target.value)}><option>Année universitaire</option><option>Semestre ou année</option><option>Flexible</option></select></div>
