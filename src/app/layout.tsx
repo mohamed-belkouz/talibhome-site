@@ -9,11 +9,13 @@ import { LangProvider } from "@/lib/i18n";
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: { default: `${BRAND.name} — Logement étudiant au Maroc`, template: `%s · ${BRAND.name}` },
-  description: "Chambres, studios et colocations étudiantes près des universités du Maroc : Fès USMBA FST, Casablanca, Rabat, Marrakech, Agadir, Tanger, Meknès, Oujda. سكن الطلبة في المغرب.",
-  keywords: ["logement étudiant maroc", "سكن الطلبة", "chambre étudiant fes", "colocation rabat", "studio étudiant casablanca", "talibhome"],
+  description: "Location étudiant au Maroc : chambres, studios et colocations près des universités de Fès, Casablanca, Rabat, Marrakech, Agadir, Tanger, Meknès et Oujda. كراء للطلبة — سكن الطلبة في المغرب.",
+  keywords: ["location étudiant Maroc", "logement étudiant Maroc", "chambre étudiant", "studio étudiant", "colocation étudiant Maroc", "كراء للطلبة", "سكن الطلبة", "chambre étudiant Fès", "colocation Rabat", "studio étudiant Casablanca", "TALIB HOME"],
   alternates: { canonical: "/" },
-  robots: { index: true, follow: true },
-  openGraph: { type: "website", locale: "fr_MA", siteName: BRAND.name, title: `${BRAND.name} — Logement étudiant au Maroc`, description: BRAND.tagline, images: [{ url: "/images/home-1.webp" }] },
+  robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 } },
+  openGraph: { type: "website", locale: "fr_MA", alternateLocale: ["ar_MA"], url: SITE_URL, siteName: BRAND.name, title: `${BRAND.name} — Location étudiant au Maroc`, description: BRAND.tagline, images: [{ url: "/images/home-1.webp", alt: "Logement étudiant au Maroc — TALIB HOME" }] },
+  twitter: { card: "summary_large_image", title: `${BRAND.name} — Location étudiant au Maroc`, description: BRAND.tagline, images: ["/images/home-1.webp"] },
+  category: "Logement étudiant",
   icons: { icon: "/images/logo.svg" },
 };
 export default function RootLayout({ children }: { children: React.ReactNode }) {
