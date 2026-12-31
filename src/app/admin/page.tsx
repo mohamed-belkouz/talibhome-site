@@ -28,7 +28,7 @@ export default function Admin() {
     e.preventDefault(); if (!sb) return;
     const row = { ...f, price_mad: Number(f.price_mad), distance_km: Number(f.distance_km), deposit_mad: Number(f.deposit_mad), surface: Number(f.surface), rooms: Number(f.rooms), bedrooms: Number(f.bedrooms), bathrooms: Number(f.bathrooms),
       features: String(f.features).split(",").map((s: string) => s.trim()).filter(Boolean),
-      contact_phone: f.contact_phone || null, images: imageUrl ? [imageUrl] : ["/images/listing-1.svg"] };
+      contact_phone: f.contact_phone || null, images: imageUrl ? [imageUrl] : ["/images/home-1.webp"] };
     if (editId) { const { error } = await sb.from("listings").update(row).eq("id", editId); setMsg(error ? "❌ " + error.message : "✅ Annonce modifiée."); }
     else {
       const slug = f.title.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") + "-" + Date.now().toString(36);
