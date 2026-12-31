@@ -24,6 +24,7 @@ export interface Listing {
   contact_phone: string | null;
   latitude?: number | null;
   longitude?: number | null;
+  owner_id?: string | null;
   status: "published" | "pending";
   featured: boolean;
   created_at: string;

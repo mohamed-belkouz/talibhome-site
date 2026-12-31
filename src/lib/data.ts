@@ -1,17 +1,30 @@
-import { getSupabase } from "./supabase";
 import { seedListings } from "./seed";
 import type { Listing } from "./types";
 
-// Lit les annonces publiées depuis Supabase si configuré, sinon seed local.
+// Annonces publiées depuis Neon (base propre à TALIB HOME).
+// Côté serveur : requête Neon directe. Côté navigateur : GET /api/listings.
+// Fallback : seed local si Neon non configuré ou vide. Supabase = auth uniquement.
 export async function fetchListings(): Promise<Listing[]> {
-  const sb = getSupabase();
-  if (!sb) return seedListings;
+  if (typeof window !== "undefined") {
+    try {
+      const r = await fetch("/api/listings", { cache: "no-store" });
+      if (!r.ok) return seedListings;
+      const j = (await r.json()) as { listings?: Listing[] };
+      return j.listings?.length ? j.listings : seedListings;
+    } catch {
+      return seedListings;
+    }
+  }
+  if (!process.env.DATABASE_URL) return seedListings;
   try {
-    const { data, error } = await sb.from("listings").select("*").eq("status", "published").order("created_at", { ascending: false });
-    if (error || !data || data.length === 0) return seedListings;
-    return data as Listing[];
-  } catch { return seedListings; }
+    const { dbPublishedListings } = await import("./db");
+    const listings = await dbPublishedListings();
+    return listings.length ? listings : seedListings;
+  } catch {
+    return seedListings;
+  }
 }
+
 export async function fetchListing(slug: string): Promise<Listing | null> {
   const all = await fetchListings();
   return all.find((l) => l.slug === slug) ?? null;
