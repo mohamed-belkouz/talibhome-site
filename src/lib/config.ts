@@ -12,7 +12,7 @@ export const BRAND = {
   email: "",
   city: "Maroc",
 };
-export const SITE_URL = "https://talibhome.vercel.app"; // à ajuster après déploiement
+export const SITE_URL = "https://talibhome-site.vercel.app"; // à ajuster après déploiement
 export const CITIES = ["Fès", "Casablanca", "Rabat", "Marrakech", "Agadir", "Tanger", "Meknès", "Oujda", "Salé", "Kénitra", "Nador", "Laâyoune"];
 export const UNIVERSITIES: Record<string, string> = {
   "Fès": "USMBA — FST, FS, FLSH, ENSA",
