@@ -1,7 +1,6 @@
 "use client";
 import { useState } from "react";
 import { CITIES, TYPES, UNIVERSITIES } from "@/lib/config";
-import { getSupabase, supabaseConfigured } from "@/lib/supabase";
 import { useAuth } from "@/components/AuthContext";
 const slugify = (s: string) => s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") + "-" + Date.now().toString(36);
 export default function Publier() {
@@ -29,21 +28,22 @@ export default function Publier() {
       images: ["/images/home-1.webp"], contact_phone: f.phone || null, latitude: f.latitude ? Number(f.latitude) : null, longitude: f.longitude ? Number(f.longitude) : null,
       status: "pending", featured: false, owner_id: user?.id ?? null,
     };
-    const sb = getSupabase();
-    if (!sb) {
+    try {
+      const r = await fetch("/api/listings", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(row) });
+      const j = await r.json().catch(() => ({}));
+      if (!r.ok) throw new Error(j.error || "Erreur serveur.");
+      setMsg("✅ Merci ! Votre annonce est en attente de vérification, elle sera publiée après validation par l'équipe.");
+    } catch (err) {
       const old = JSON.parse(localStorage.getItem("talibhome-pending") || "[]");
       localStorage.setItem("talibhome-pending", JSON.stringify([...old, row]));
-      setMsg("✅ Annonce enregistrée localement (base de données pas encore connectée). Elle sera envoyée après configuration Supabase.");
-    } else {
-      const { error } = await sb.from("listings").insert(row);
-      setMsg(error ? "❌ Erreur : " + error.message : "✅ Merci ! Votre annonce est en attente de vérification, elle sera publiée après validation par l'équipe.");
+      setMsg("❌ " + (err instanceof Error ? err.message : "Erreur") + " Annonce gardée localement, réessayez plus tard.");
     }
     setBusy(false);
   };
   return (
     <div className="wrap" style={{ padding: "40px 18px", maxWidth: 820 }}>
       <h1 className="serif" style={{ fontSize: 38, color: "#0b3d2e", marginBottom: 4 }}>Déposer une annonce</h1>
-      <p style={{ color: "#6b7280" }}>عندك غرفة ولا استوديو للكراء للطلبة؟ عمر هاد الاستمارة وغادي نراجعو الإعلان قبل النشر.{!supabaseConfigured && " (Mode démo : base de données non connectée.)"}</p>
+      <p style={{ color: "#6b7280" }}>عندك غرفة ولا استوديو للكراء للطلبة؟ عمر هاد الاستمارة وغادي نراجعو الإعلان قبل النشر.</p>
       <form onSubmit={submit} style={{ background: "#fff", border: "1px solid #e7ddcb", borderRadius: 22, padding: 28, display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(220px,1fr))", gap: 16 }}>
         <div style={{ gridColumn: "1/-1" }}><label className="lbl">Titre de l'annonce *</label><input className="input" required value={f.title} onChange={(e) => set("title", e.target.value)} placeholder="ex : Appartement lumineux au Maârif" /></div>
         <div><label className="lbl">Ville *</label><select className="input" value={f.city} onChange={(e) => set("city", e.target.value)}>{CITIES.map((c) => <option key={c}>{c}</option>)}</select></div>
