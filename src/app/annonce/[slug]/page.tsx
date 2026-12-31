@@ -37,7 +37,8 @@ export default async function Detail({ params }: { params: Promise<{ slug: strin
           <div style={{ display: "flex", flexWrap: "wrap", gap: 9 }}>{l.features.map((f) => <span key={f} className="chip" style={{ padding: "7px 14px", fontSize: 13.5 }}>✓ {f}</span>)}</div>
           <h2 className="serif" style={{ color: "#0b3d2e", marginTop: 34 }}>Localisation</h2>
           <p>📍 {l.district}, {l.city}, Maroc<br />🎓 {l.university} — à {l.distance_km} km</p>
-          <a className="btn btn-outline" target="_blank" rel="noopener noreferrer" href={`https://www.google.com/maps/search/${encodeURIComponent(l.district + " " + l.city + " Maroc")}`}>Voir sur Google Maps ↗</a>
+          <a className="btn btn-outline" target="_blank" rel="noopener noreferrer" href={l.latitude && l.longitude ? `https://www.google.com/maps?q=${l.latitude},${l.longitude}` : `https://www.google.com/maps/search/${encodeURIComponent(l.district + " " + l.city + " Maroc")}`}>Voir sur Google Maps ↗</a>
+          {l.latitude && l.longitude ? <iframe title="Carte GPS" loading="lazy" style={{ width: "100%", height: 280, border: 0, borderRadius: 16, marginTop: 14 }} src={`https://www.google.com/maps?q=${l.latitude},${l.longitude}&output=embed`} /> : null}
         </div>
         <aside>
           <div style={{ background: "#fff", border: "1px solid #e7ddcb", borderRadius: 22, padding: 26, position: "sticky", top: 92 }}>
