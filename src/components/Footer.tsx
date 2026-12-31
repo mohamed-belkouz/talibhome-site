@@ -1,6 +1,6 @@
 "use client";
 import Link from "next/link";
-import { BRAND, CITIES } from "@/lib/config";
+import { BRAND, CITIES, citySlug } from "@/lib/config";
 import { useLang } from "@/lib/i18n";
 export default function Footer() {
   const { t, cityLabel } = useLang();
@@ -13,7 +13,7 @@ export default function Footer() {
         </div>
         <div>
           <h4 style={{ color: "#c9a45c" }}>{t("footer_cities")}</h4>
-          {CITIES.slice(0, 6).map((c) => <div key={c}><Link href={`/annonces?ville=${encodeURIComponent(c)}`} style={{ color: "#e9e2d0", textDecoration: "none" }}>{t("footer_rent_in", { city: cityLabel(c) })}</Link></div>)}
+          {CITIES.slice(0, 10).map((c) => <div key={c}><Link href={`/ville/${citySlug(c)}`} style={{ color: "#e9e2d0", textDecoration: "none" }}>{t("footer_rent_in", { city: cityLabel(c) })}</Link></div>)}
         </div>
         <div>
           <h4 style={{ color: "#c9a45c" }}>{t("footer_links")}</h4>

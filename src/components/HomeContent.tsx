@@ -2,7 +2,7 @@
 import Link from "next/link";
 import SearchBar from "@/components/SearchBar";
 import PropertyCard from "@/components/PropertyCard";
-import { CITIES } from "@/lib/config";
+import { CITIES, citySlug } from "@/lib/config";
 import { useLang } from "@/lib/i18n";
 import type { Listing } from "@/lib/types";
 export default function HomeContent({ listings }: { listings: Listing[] }) {
@@ -31,7 +31,7 @@ export default function HomeContent({ listings }: { listings: Listing[] }) {
       <section className="wrap" style={{ padding: "44px 18px 10px" }}>
         <h2 className="serif" style={{ fontSize: 34, color: "#0b3d2e" }}>{t("home_by_city")}</h2>
         <div style={{ display: "flex", flexWrap: "wrap", gap: 12 }}>
-          {CITIES.map((c) => <Link key={c} href={`/annonces?ville=${encodeURIComponent(c)}`} className="btn btn-outline" style={{ padding: "10px 20px" }}>📍 {cityLabel(c)}</Link>)}
+          {CITIES.map((c) => <Link key={c} href={`/ville/${citySlug(c)}`} className="btn btn-outline" style={{ padding: "10px 20px" }}>📍 {cityLabel(c)}</Link>)}
         </div>
       </section>
       <section className="wrap" style={{ padding: "44px 18px 10px" }}>
