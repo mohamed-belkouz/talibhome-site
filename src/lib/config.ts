@@ -51,11 +51,11 @@ export const UNIVERSITIES: Record<string, string> = {
   "Berrechid": "Université Hassan Ier — ENSA Berrechid",
 };
 export const TYPES = [
-  { value: "chambre", label: "Chambre" },
-  { value: "studio", label: "Studio" },
-  { value: "colocation", label: "Appartement colocation" },
-  { value: "appartement", label: "Appartement" },
-  { value: "maison", label: "Maison" },
+  { value: "chambre", label: "Chambre", labelAr: "غرفة" },
+  { value: "studio", label: "Studio", labelAr: "استوديو" },
+  { value: "colocation", label: "Appartement colocation", labelAr: "شقة سكن مشترك" },
+  { value: "appartement", label: "Appartement", labelAr: "شقة" },
+  { value: "maison", label: "Maison", labelAr: "منزل" },
 ];
 export const typeLabel = (t: string) => TYPES.find((x) => x.value === t)?.label ?? t;
 export const fmtMAD = (n: number) => n.toLocaleString("fr-FR").replace(/ /g, " ") + " MAD";
