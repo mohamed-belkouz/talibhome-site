@@ -4,7 +4,6 @@
 // ============================================================
 export const BRAND = {
   name: "TALIB HOME",
-  nameAr: "طالب هوم",
   tagline: "Logement étudiant au Maroc — chambres, studios & colocations",
   taglineAr: "سكن الطلبة في المغرب — غرف، استوديوهات وسكن مشترك",
   // ⚠️ À REMPLACER par le vrai numéro WhatsApp (format international sans +)
