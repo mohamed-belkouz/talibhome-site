@@ -5,6 +5,7 @@ import Footer from "@/components/Footer";
 import { FavoritesProvider } from "@/components/FavoritesContext";
 import { AuthProvider } from "@/components/AuthContext";
 import { BRAND, SITE_URL } from "@/lib/config";
+import { LangProvider } from "@/lib/i18n";
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: { default: `${BRAND.name} — Logement étudiant au Maroc`, template: `%s · ${BRAND.name}` },
@@ -19,11 +20,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="fr">
       <body>
-        <AuthProvider><FavoritesProvider>
+        <LangProvider><AuthProvider><FavoritesProvider>
           <Header />
           <main>{children}</main>
           <Footer />
-        </FavoritesProvider></AuthProvider>
+        </FavoritesProvider></AuthProvider></LangProvider>
       </body>
     </html>
   );

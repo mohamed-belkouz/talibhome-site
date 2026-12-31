@@ -19,3 +19,10 @@ label.lbl{display:block;font-size:13px;font-weight:600;margin:0 0 6px;color:#4b5
 .hero::after{content:"دارنا";position:absolute;inset-inline-end:2%;top:8%;font-size:clamp(90px,18vw,220px);font-family:Georgia,serif;color:rgba(201,164,92,.13);line-height:1;pointer-events:none}
 .grid-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:22px}
 @media(max-width:640px){.grid-cards{grid-template-columns:1fr}}
+
+/* --- RTL / arabe --- */
+[dir="rtl"] body{font-family:"Noto Sans Arabic","Segoe UI",Tahoma,Arial,sans-serif}
+[dir="rtl"] .serif{font-family:"Noto Naskh Arabic","Noto Sans Arabic",Georgia,serif}
+[dir="rtl"] .input,[dir="rtl"] select.input,[dir="rtl"] textarea.input{text-align:start}
+[dir="rtl"] label.lbl{text-align:start}
+[dir="rtl"] input[type="number"],[dir="rtl"] input[type="email"],[dir="rtl"] input[type="password"]{direction:ltr;text-align:end}
